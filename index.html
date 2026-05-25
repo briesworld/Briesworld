@@ -434,6 +434,187 @@
   background: #ffd6e0 !important;
   color: #a9446b !important;
 }
+
+  #gameCanvas{
+  width:100%;
+  max-width:700px;
+  height:400px;
+  background:linear-gradient(to bottom,#ffe3f1,#fff7fb);
+  border-radius:24px;
+  display:block;
+  margin:20px auto;
+  box-shadow:0 10px 24px rgba(219,112,147,0.12);
+}
+
+#gameUI{
+  text-align:center;
+  font-size:1.2rem;
+  color:#d94c92;
+  font-weight:700;
+}
+
+    const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = 700;
+canvas.height = 400;
+
+let gameScore = 0;
+let gameLives = 3;
+
+const basket = {
+  x: 300,
+  y: 340,
+  width: 120,
+  height: 30,
+  speed: 7
+};
+
+const stars = [];
+
+function spawnStar(){
+  stars.push({
+    x: Math.random() * 660,
+    y: -20,
+    size: 20,
+    speed: 2 + Math.random() * 2
+  });
+}
+
+setInterval(() => {
+  if(gameLives > 0){
+    spawnStar();
+  }
+}, 800);
+
+const keys = {};
+
+document.addEventListener("keydown",(e)=>{
+  keys[e.key] = true;
+});
+
+document.addEventListener("keyup",(e)=>{
+  keys[e.key] = false;
+});
+
+function drawBasket(){
+  ctx.fillStyle = "#ff6fae";
+  ctx.beginPath();
+  ctx.roundRect(
+    basket.x,
+    basket.y,
+    basket.width,
+    basket.height,
+    20
+  );
+  ctx.fill();
+
+  ctx.fillStyle = "white";
+
+  ctx.beginPath();
+  ctx.arc(basket.x + 35, basket.y + 12, 4, 0, Math.PI * 2);
+  ctx.arc(basket.x + 85, basket.y + 12, 4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawStar(x,y,size){
+
+  ctx.fillStyle = "#ffd700";
+
+  ctx.beginPath();
+
+  for(let i=0;i<5;i++){
+
+    ctx.lineTo(
+      x + size * Math.cos((18 + i * 72) * Math.PI/180),
+      y - size * Math.sin((18 + i * 72) * Math.PI/180)
+    );
+
+    ctx.lineTo(
+      x + size/2 * Math.cos((54 + i * 72) * Math.PI/180),
+      y - size/2 * Math.sin((54 + i * 72) * Math.PI/180)
+    );
+  }
+
+  ctx.closePath();
+  ctx.fill();
+}
+
+function updateGame(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  if(keys["ArrowLeft"]){
+    basket.x -= basket.speed;
+  }
+
+  if(keys["ArrowRight"]){
+    basket.x += basket.speed;
+  }
+
+  basket.x = Math.max(
+    0,
+    Math.min(canvas.width - basket.width, basket.x)
+  );
+
+  drawBasket();
+
+  for(let i = stars.length - 1; i >= 0; i--){
+
+    let star = stars[i];
+
+    star.y += star.speed;
+
+    drawStar(star.x, star.y, star.size);
+
+    if(
+      star.y > basket.y &&
+      star.x > basket.x &&
+      star.x < basket.x + basket.width
+    ){
+
+      stars.splice(i,1);
+
+      gameScore++;
+
+      document.getElementById("score").textContent = gameScore;
+
+    } else if(star.y > canvas.height){
+
+      stars.splice(i,1);
+
+      gameLives--;
+
+      document.getElementById("lives").textContent = gameLives;
+
+      if(gameLives <= 0){
+        document.getElementById("gameOverBox").style.display = "block";
+      }
+    }
+  }
+
+  if(gameLives > 0){
+    requestAnimationFrame(updateGame);
+  }
+}
+
+function restartGame(){
+
+  gameScore = 0;
+  gameLives = 3;
+
+  stars.length = 0;
+
+  document.getElementById("score").textContent = 0;
+  document.getElementById("lives").textContent = 3;
+
+  document.getElementById("gameOverBox").style.display = "none";
+
+  updateGame();
+}
+
+    updateGame();
+  
   </style>
 </head>
 <body>
@@ -663,6 +844,29 @@
     </div>
 
     <p id="finalScore"></p>
+  </div>
+</section>
+
+  <section class="section" id="minigame">
+  <h2 class="section-title">Catch The Stars ⭐</h2>
+
+  <div class="fun-wrap">
+
+    <div id="gameUI">
+      ⭐ Score: <span id="score">0</span>
+      &nbsp;&nbsp;
+      ❤️ Lives: <span id="lives">3</span>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="gameOverBox" style="display:none;">
+      <h3 style="color:#ff4f9a; margin-top:15px;">Game Over 💔</h3>
+      <button class="small-btn" onclick="restartGame()">
+        Play Again 🎀
+      </button>
+    </div>
+
   </div>
 </section>
 
