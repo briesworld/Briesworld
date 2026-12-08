@@ -1,0 +1,1242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>luvleybrie 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="https://i.pinimg.com/736x/e9/e8/a2/e9e8a264e685a33191e638f6b04c0ea9.jpg">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(to bottom, #ffd6e7, #fff0f7, #f6e9ff);
+  color: #4a3a4f;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(12px);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffe0ef;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ff4f9a;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-links a {
+  color: #7a5b7f;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: .88rem;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  background: #ffe0ef;
+  color: #e34e91;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+}
+
+.hero-card {
+  max-width: 950px;
+  width: 100%;
+  background: rgba(255,255,255,.85);
+  border-radius: 30px;
+  padding: 55px 30px;
+  box-shadow: 0 12px 35px rgba(255,105,180,.13);
+  text-align: center;
+}
+
+.hero-card h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: #ff4f9a;
+  margin-bottom: 14px;
+  min-height: 3.2rem;
+}
+
+.hero-card p {
+  max-width: 650px;
+  margin: 0 auto 24px;
+}
+
+.button-group,
+.button-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.btn, .small-btn, .mood-btn {
+  display: inline-block;
+  padding: 11px 21px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: .25s;
+}
+
+.btn-pink, .small-btn {
+  background: #ff6fae;
+  color: white;
+  box-shadow: 0 0 12px #ffb6d9;
+}
+
+.btn-light, .mood-btn {
+  background: #fff1f7;
+  color: #c94c85;
+  border: 2px solid #ffd2e6;
+}
+
+.btn:hover, .small-btn:hover, .mood-btn:hover {
+  transform: translateY(-3px);
+}
+
+.section {
+  padding: 65px 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #d94c92;
+  margin-bottom: 18px;
+}
+
+.section-subtext {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 35px;
+  color: #6b5b70;
+}
+
+.divider {
+  text-align: center;
+  color: #d06c9d;
+  font-size: 20px;
+  padding: 10px;
+}
+
+.cards, .gallery, .moodboard {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card, .gallery-box, .about-box, .info-box,
+.quote-wrap, .message-wrap, .fun-wrap,
+.chat-wrap, .diary-wrap, .quiz-wrap,
+.inspiration-wrap {
+  background: rgba(255,255,255,.85);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(219,112,147,.12);
+}
+
+.card {
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #ffb6d9;
+}
+
+.card h3 {
+  color: #ff4f9a;
+  margin-bottom: 9px;
+}
+
+.gallery-box {
+  padding: 12px;
+  overflow: hidden;
+}
+
+.gallery-box img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 17px;
+  display: block;
+  transition: .3s;
+}
+
+.gallery-box img:hover {
+  transform: scale(1.04);
+}
+
+.gallery-box iframe {
+  width: 100%;
+  height: 280px;
+  border: none;
+  border-radius: 15px;
+}
+
+.about-box, .info-box, .quote-wrap,
+.message-wrap, .fun-wrap, .chat-wrap,
+.diary-wrap, .quiz-wrap, .inspiration-wrap {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+input, textarea, select {
+  width: min(100%, 450px);
+  padding: 13px 16px;
+  border: 2px solid #ffd2e6;
+  border-radius: 15px;
+  outline: none;
+  font-family: inherit;
+  margin: 7px 0;
+  color: #5f5164;
+  background: #fffafd;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff82b9;
+}
+
+#quoteBox, #output, #complimentBox,
+#moodText, #dailyMessage, #quizResult {
+  margin-top: 15px;
+  color: #b84c83;
+  font-weight: 700;
+  min-height: 25px;
+}
+
+.mood-btn {
+  font-size: 1.2rem;
+  padding: 10px 16px;
+}
+
+.chat-bubble {
+  background: #fff0f7;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 15px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.chat-name {
+  color: #e34e91;
+  font-weight: 700;
+}
+
+.moodboard-item {
+  min-height: 210px;
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: .3s;
+  box-shadow: 0 8px 20px rgba(219,112,147,.1);
+}
+
+.moodboard-item:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+.board-one {
+  background: linear-gradient(145deg,#ffe1ef,#fff7fa);
+}
+
+.board-two {
+  background: linear-gradient(145deg,#e9dcff,#f9f1ff);
+}
+
+.board-three {
+  background: linear-gradient(145deg,#fce5d8,#fff5ed);
+}
+
+.board-four {
+  background: linear-gradient(145deg,#dff3ee,#f2fffa);
+}
+
+.board-five {
+  background: linear-gradient(145deg,#f8e5f1,#fff4fc);
+}
+
+.board-six {
+  background: linear-gradient(145deg,#fff0c9,#fff9e8);
+}
+
+.moodboard-item span {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.diary-entry {
+  background: #fff0f7;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.diary-entry button {
+  margin-top: 8px;
+}
+
+.footer {
+  padding: 35px 20px;
+  text-align: center;
+  color: #7a667e;
+}
+
+.socials {
+  margin-top: 20px;
+}
+
+#backToTop {
+  position: fixed;
+  right: 18px;
+  bottom: 65px;
+  border: none;
+  background: #ff6fae;
+  color: white;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px #ffb6d9;
+  display: none;
+  z-index: 999;
+}
+
+.floating-note {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  opacity: .8;
+  font-size: 12px;
+  background: rgba(255,255,255,.85);
+  padding: 8px 12px;
+  border-radius: 999px;
+  z-index: 999;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-45px) scale(.4);
+  }
+}
+
+@media(max-width:750px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links a {
+    font-size: .78rem;
+    padding: 6px 8px;
+  }
+
+  .hero-card {
+    padding: 35px 20px;
+  }
+
+  .gallery-box img {
+    height: 230px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">🌸 brie's webpage</div>
+
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#favorites">Favorites</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#moodboard">Moodboard</a>
+    <a href="#about">About</a>
+    <a href="#currently">Currently</a>
+    <a href="#quotes">Quotes</a>
+    <a href="#diary">Diary</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#fun">Fun</a>
+    <a href="#chat">Chat</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="hero-card">
+    <h1 id="typeText"></h1>
+
+    <p>
+      A soft little corner of the internet for art,
+      chill vibes, cozy inspiration, and everything sweet ✨
+    </p>
+
+    <div class="button-group">
+      <a href="#gallery" class="btn btn-pink">See My Gallery</a>
+      <a href="#about" class="btn btn-light">About Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAVORITES -->
+
+<section class="section" id="favorites">
+  <h2 class="section-title">My Favorite Things 💖</h2>
+
+  <p class="section-subtext">
+    A collection of things that make me happy!
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>🎨 Art</h3>
+      <p>I love drawing, creating cute crafts, and making everything with love.</p>
+    </div>
+
+    <div class="card">
+      <h3>🎧 Music</h3>
+      <p>PinkPantheress, Zara Larsson, and all my favorite playlists.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌸 Aesthetic</h3>
+      <p>Pearly, classy French pink, coquette, royalcore, and soft girl vibes.</p>
+    </div>
+
+    <div class="card">
+      <h3>💻 Coding</h3>
+      <p>Learning how to make cute websites and turn my ideas into real pages.</p>
+    </div>
+
+    <div class="card">
+      <h3>🍰 Food</h3>
+      <p>Trying yummy recipes and discovering new favorite snacks.</p>
+    </div>
+
+    <div class="card">
+      <h3>🎮 Gaming</h3>
+      <p>Cozy games, Minecraft, and creative adventures.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">✧･ﾟ: *✧･ﾟ:* 🌸 *:･ﾟ✧*:･ﾟ✧</div>
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+  <h2 class="section-title">Pinterest-Style Gallery 🫧</h2>
+  <p class="section-subtext">A little collection of inspiration!</p>
+
+  <div class="gallery">
+
+    <div class="gallery-box">
+      <img src="https://i.pinimg.com/736x/8c/73/ef/8c73efa6c8fdcee4fd4fae95341e21a3.jpg" alt="Gallery inspiration 1" loading="lazy">
+    </div>
+
+    <div class="gallery-box">
+      <img src="https://i.pinimg.com/736x/51/fa/93/51fa9305d77a8457699370feed81b425.jpg" alt="Gallery inspiration 2" loading="lazy">
+    </div>
+
+    <div class="gallery-box">
+      <img src="https://i.pinimg.com/1200x/28/b4/94/28b494112bd8ade7bcadb637f4778ed4.jpg" alt="Gallery inspiration 3" loading="lazy">
+    </div>
+
+    <div class="gallery-box">
+      <img src="https://i.pinimg.com/736x/6d/3c/53/6d3c5357230b9372caf7ddffadfab08e.jpg" alt="Gallery inspiration 4" loading="lazy">
+    </div>
+
+    <div class="gallery-box">
+      <img src="https://i.pinimg.com/736x/4e/fb/91/4efb91894bde7b9b0ea18ea793ff6244.jpg" alt="Gallery inspiration 5" loading="lazy">
+    </div>
+
+    <div class="gallery-box">
+      <iframe
+        src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcUY9O5yRihK"
+        title="Spotify playlist"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<!-- MOODBOARD -->
+
+<section class="section" id="moodboard">
+  <h2 class="section-title">My Aesthetic Moodboard 🩰</h2>
+
+  <p class="section-subtext">
+    A little collection of my favorite aesthetics.
+  </p>
+
+  <div class="moodboard">
+
+    <div class="moodboard-item board-one">
+      <span>🎀</span>
+      Coquette Princess
+    </div>
+
+    <div class="moodboard-item board-two">
+      <span>🦢</span>
+      Royalcore Dreams
+    </div>
+
+    <div class="moodboard-item board-three">
+      <span>🌷</span>
+      Living Life
+    </div>
+
+    <div class="moodboard-item board-four">
+      <span>🍵</span>
+      Soft Life
+    </div>
+
+    <div class="moodboard-item board-five">
+      <span>🫧</span>
+      Pearly Pink
+    </div>
+
+    <div class="moodboard-item board-six">
+      <span>✨</span>
+      Dreamy World
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">✧･ﾟ: *✧･ﾟ:* 🎀 *:･ﾟ✧*:･ﾟ✧</div>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <h2 class="section-title">About Me 🌸</h2>
+
+  <div class="about-box">
+    <p>
+      Hi, I'm Brie! I love anime, art, food,
+      and learning how to code my own unique websites.
+      This page is my little creative space on the internet 💕
+    </p>
+  </div>
+</section>
+
+<!-- CURRENTLY -->
+
+<section class="section" id="currently">
+  <h2 class="section-title">Currently 🌸</h2>
+
+  <div class="info-box">
+    <p>
+      🎧 Listening to: PinkPantheress<br>
+      🎨 Drawing: Whatever I'm inspired by<br>
+      💻 Coding: My website<br>
+      🌷 Mood: Living creatively
+    </p>
+  </div>
+</section>
+
+<!-- QUOTES -->
+
+<section class="section" id="quotes">
+  <h2 class="section-title">Quotes 💭</h2>
+
+  <div class="quote-wrap">
+    <button class="small-btn" onclick="quote()">💭 New Quote</button>
+    <p id="quoteBox">Click for a little inspiration!</p>
+  </div>
+</section>
+
+<!-- DAILY INSPIRATION -->
+
+<section class="section" id="daily">
+  <h2 class="section-title">Daily Inspiration 🌷</h2>
+
+  <div class="inspiration-wrap">
+    <p>Here's a little reminder for today:</p>
+
+    <p id="dailyMessage">
+      You deserve a little sunshine today ☀️
+    </p>
+
+    <button class="small-btn" onclick="dailyInspiration()">
+      New Inspiration ✨
+    </button>
+  </div>
+</section>
+
+<!-- DIGITAL DIARY -->
+
+<section class="section" id="diary">
+  <h2 class="section-title">My Digital Diary 📔</h2>
+
+  <p class="section-subtext">
+    A little place to write down your thoughts and memories.
+  </p>
+
+  <div class="diary-wrap">
+
+    <input
+      type="text"
+      id="diaryTitle"
+      placeholder="Give your entry a title 🎀"
+      maxlength="60">
+
+    <br>
+
+    <textarea
+      id="diaryText"
+      placeholder="Dear diary... 💗"
+      maxlength="2000"></textarea>
+
+    <br>
+
+    <button class="small-btn" onclick="saveDiary()">
+      Save Entry 💌
+    </button>
+
+    <p id="diaryStatus"></p>
+
+    <div id="diaryEntries"></div>
+
+    <p style="font-size:.8rem; margin-top:18px; color:#987e98;">
+      Entries are saved in this browser on this device.
+      Avoid writing passwords or sensitive personal information.
+    </p>
+
+  </div>
+</section>
+
+<!-- PERSONALITY QUIZ -->
+
+<section class="section" id="quiz">
+  <h2 class="section-title">Which Aesthetic Are You? 💗</h2>
+
+  <p class="section-subtext">
+    Take this little personality quiz!
+  </p>
+
+  <div class="quiz-wrap">
+
+    <h3>1. Pick a dream destination:</h3>
+
+    <select id="q1">
+      <option value="pink">A pretty Paris café 🥐</option>
+      <option value="royal">A beautiful palace 🦢</option>
+      <option value="nature">A flower garden 🌷</option>
+      <option value="dreamy">A magical fantasy world ✨</option>
+    </select>
+
+    <h3 style="margin-top:18px;">2. Pick a color:</h3>
+
+    <select id="q2">
+      <option value="pink">Baby pink 🎀</option>
+      <option value="royal">Pearl white 🤍</option>
+      <option value="nature">Sage green 🍃</option>
+      <option value="dreamy">Lavender 💜</option>
+    </select>
+
+    <h3 style="margin-top:18px;">3. Pick your ideal afternoon:</h3>
+
+    <select id="q3">
+      <option value="pink">Shopping and cute cafés</option>
+      <option value="royal">Reading and relaxing</option>
+      <option value="nature">Painting outside</option>
+      <option value="dreamy">Gaming and daydreaming</option>
+    </select>
+
+    <br>
+
+    <button class="small-btn" onclick="personalityQuiz()">
+      Reveal My Aesthetic ✨
+    </button>
+
+    <p id="quizResult"></p>
+
+  </div>
+</section>
+
+<!-- MESSAGE -->
+
+<section class="section" id="message">
+  <h2 class="section-title">Leave a Message 💌</h2>
+
+  <div class="message-wrap">
+    <input
+      type="text"
+      id="messageInput"
+      placeholder="Say something cute 💖"
+      maxlength="200">
+
+    <br>
+
+    <button class="small-btn" onclick="showMsg()">Send</button>
+
+    <p id="output"></p>
+  </div>
+</section>
+
+<!-- FUN ZONE -->
+
+<section class="section" id="fun">
+  <h2 class="section-title">Fun Zone 🎀</h2>
+
+  <div class="fun-wrap">
+
+    <div class="button-row">
+      <button class="small-btn" onclick="confetti()">🎉 Celebrate</button>
+      <button class="small-btn" onclick="changeColor()">🎨 Change Theme</button>
+      <button class="small-btn" onclick="compliment()">💖 Compliment Me</button>
+    </div>
+
+    <p id="complimentBox"></p>
+
+    <h3 style="margin-top:25px;">How are you feeling?</h3>
+
+    <div class="button-row">
+      <button class="mood-btn" onclick="mood('happy')">😊</button>
+      <button class="mood-btn" onclick="mood('sad')">🥺</button>
+      <button class="mood-btn" onclick="mood('confused')">🤨</button>
+      <button class="mood-btn" onclick="mood('hungry')">🍰</button>
+      <button class="mood-btn" onclick="mood('fine')">😐</button>
+    </div>
+
+    <p id="moodText"></p>
+
+  </div>
+</section>
+
+<!-- CHAT WALL -->
+
+<section class="section" id="chat">
+  <h2 class="section-title">Chat Wall 💬</h2>
+
+  <div class="chat-wrap">
+
+    <p>Leave a little note on the wall!</p>
+
+    <input
+      type="text"
+      id="chatName"
+      placeholder="Your name "
+      maxlength="30">
+
+    <br>
+
+    <input
+      type="text"
+      id="chatMessage"
+      placeholder="Say something! 💖"
+      maxlength="200">
+
+    <br>
+
+    <button class="small-btn" onclick="sendMessage()">
+      Send 💌
+    </button>
+
+    <div id="chatBox"></div>
+
+    <p style="font-size:.8rem; color:#987e98; margin-top:15px;">
+      This demo saves messages in this browser only.
+      It is not a shared public chat.
+    </p>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <h3>Thanks for visiting my site! See you soon! 💗</h3>
+
+  <p>Made with happiness, creativity, and dedication ✨</p>
+
+  <div class="socials">
+    <h2 class="section-title">Find Me 💌</h2>
+
+    <p>
+      Pinterest: @Abunniesheart123456 🌸<br>
+      TikTok: @brie_33 🎀
+    </p>
+  </div>
+
+  <p style="margin-top:25px;">
+    © 2026 luvleybrie. Made with love.
+  </p>
+
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  ↑
+</button>
+
+<div class="floating-note">made with love 💖</div>
+
+<script>
+
+// TYPING ANIMATION
+
+const welcomeText = "Welcome to Brie's Cute Website 🎀";
+let letterIndex = 0;
+
+function type() {
+  if (letterIndex < welcomeText.length) {
+    document.getElementById("typeText").textContent +=
+      welcomeText.charAt(letterIndex);
+
+    letterIndex++;
+    setTimeout(type, 50);
+  }
+}
+
+type();
+
+
+// QUOTES
+
+function quote() {
+  const quotes = [
+    "Be yourself 🌸",
+    "Create what you love 💖",
+    "You're a vibe ✨",
+    "Pretty things can be powerful 🎀",
+    "Dream it, then make it real 💫",
+    "Make your own magic 🪄",
+    "Little things make life beautiful 🌷",
+    "Your creativity has no limits 🎨"
+  ];
+
+  const random = quotes[Math.floor(Math.random() * quotes.length)];
+
+  document.getElementById("quoteBox").textContent = random;
+}
+
+
+// MESSAGE BOX
+
+function showMsg() {
+  const msg = document.getElementById("messageInput").value.trim();
+
+  document.getElementById("output").textContent =
+    msg ? "You said: " + msg : "Type something first 💖";
+}
+
+
+// DAILY INSPIRATION
+
+function dailyInspiration() {
+  const messages = [
+    "You can create something beautiful today 🌸",
+    "Take your time. Your journey is yours 💗",
+    "Keep making things that make you happy 🎨",
+    "A fresh start can happen anytime ✨",
+    "Give yourself permission to be creative 🩰",
+    "Small steps still count 🌷",
+    "Your ideas deserve a chance 💫"
+  ];
+
+  const random = messages[Math.floor(Math.random() * messages.length)];
+
+  document.getElementById("dailyMessage").textContent = random;
+}
+
+
+// DIGITAL DIARY
+
+let diaryEntries = JSON.parse(
+  localStorage.getItem("brieDiary") || "[]"
+);
+
+function renderDiary() {
+  const container = document.getElementById("diaryEntries");
+  container.replaceChildren();
+
+  diaryEntries.forEach((entry, index) => {
+    const card = document.createElement("div");
+    card.className = "diary-entry";
+
+    const title = document.createElement("h3");
+    title.textContent = entry.title;
+
+    const date = document.createElement("small");
+    date.textContent = entry.date;
+
+    const content = document.createElement("p");
+    content.textContent = entry.text;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "small-btn";
+    deleteButton.textContent = "Delete Entry";
+
+    deleteButton.addEventListener("click", () => {
+      deleteDiary(index);
+    });
+
+    card.append(title, date, content, deleteButton);
+    container.appendChild(card);
+  });
+}
+
+function saveDiary() {
+  const title = document.getElementById("diaryTitle").value.trim();
+  const text = document.getElementById("diaryText").value.trim();
+
+  if (!title || !text) {
+    document.getElementById("diaryStatus").textContent =
+      "Please write a title and entry first 💗";
+    return;
+  }
+
+  diaryEntries.unshift({
+    title: title,
+    text: text,
+    date: new Date().toLocaleDateString()
+  });
+
+  try {
+    localStorage.setItem("brieDiary", JSON.stringify(diaryEntries));
+
+    document.getElementById("diaryTitle").value = "";
+    document.getElementById("diaryText").value = "";
+
+    document.getElementById("diaryStatus").textContent =
+      "Your diary entry has been saved! 💌";
+
+    renderDiary();
+  } catch (error) {
+    diaryEntries.shift();
+    document.getElementById("diaryStatus").textContent =
+      "Unable to save. Your browser storage may be full.";
+  }
+}
+
+function deleteDiary(index) {
+  diaryEntries.splice(index, 1);
+  localStorage.setItem("brieDiary", JSON.stringify(diaryEntries));
+  renderDiary();
+
+  document.getElementById("diaryStatus").textContent =
+    "Entry deleted 🌸";
+}
+
+renderDiary();
+
+
+// PERSONALITY QUIZ
+
+function personalityQuiz() {
+  const answers = [
+    document.getElementById("q1").value,
+    document.getElementById("q2").value,
+    document.getElementById("q3").value
+  ];
+
+  const scores = {
+    pink: 0,
+    royal: 0,
+    nature: 0,
+    dreamy: 0
+  };
+
+  answers.forEach(answer => scores[answer]++);
+
+  const winner = Object.keys(scores).reduce((a, b) =>
+    scores[a] >= scores[b] ? a : b
+  );
+
+  const results = {
+    pink: "🎀 Coquette Princess! You love pretty details, pink aesthetics, and dreamy cafés.",
+    royal: "🦢 Royalcore Dreamer! You love elegant details, pearls, and timeless beauty.",
+    nature: "🌷 Soft Nature Girl! You love creativity, flowers, and peaceful surroundings.",
+    dreamy: "✨ Fantasy Dreamer! You have a creative imagination and love magical worlds."
+  };
+
+  document.getElementById("quizResult").textContent =
+    results[winner];
+}
+
+
+// COMPLIMENTS
+
+function compliment() {
+  const compliments = [
+    "Your creativity is wonderful 🎨",
+    "Keep being curious and imaginative ✨",
+    "Your ideas matter 💖",
+    "You deserve kindness 🌸",
+    "Keep creating your own magic 🎀",
+    "You have so much potential 💫"
+  ];
+
+  const random = compliments[Math.floor(Math.random() * compliments.length)];
+
+  document.getElementById("complimentBox").textContent = random;
+}
+
+
+// MOOD BUTTONS
+
+function mood(type) {
+  const moods = {
+    happy: "Yay!! Keep enjoying your day 💖",
+    sad: "Take things one step at a time. Be gentle with yourself 🌷",
+    confused: "That's okay! You don't have to figure everything out right now 🌸",
+    hungry: "Sounds like snack time! 🍰",
+    fine: "A perfectly ordinary day is okay too 💕"
+  };
+
+  document.getElementById("moodText").textContent = moods[type];
+}
+
+
+// CONFETTI
+
+function confetti() {
+  const symbols = ["✨", "💗", "🌸", "🍥"];
+
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("div");
+
+    piece.textContent = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
+
+    piece.style.position = "fixed";
+    piece.style.left = Math.random() * window.innerWidth + "px";
+    piece.style.top = "-30px";
+    piece.style.fontSize = "20px";
+    piece.style.pointerEvents = "none";
+    piece.style.zIndex = "9999";
+
+    document.body.appendChild(piece);
+
+    const duration = 1800 + Math.random() * 1200;
+
+    piece.animate([
+      {
+        transform: "translateY(0) rotate(0deg)",
+        opacity: 1
+      },
+      {
+        transform: `translateY(${window.innerHeight + 60}px) rotate(360deg)`,
+        opacity: 0
+      }
+    ], {
+      duration: duration,
+      easing: "ease-in",
+      fill: "forwards"
+    });
+
+    setTimeout(() => piece.remove(), duration);
+  }
+}
+
+
+// THEME CHANGER
+
+let currentTheme = 0;
+
+const themes = [
+  "linear-gradient(to bottom,#ffd6e7,#fff0f7,#f6e9ff)",
+  "linear-gradient(to bottom,#e6ccff,#f6e9ff,#fff0fb)",
+  "linear-gradient(to bottom,#d4f1f9,#e6f7ff,#f3fbff)",
+  "linear-gradient(to bottom,#fce5d8,#fff5ed,#fff0f7)",
+  "linear-gradient(to bottom,#dff3ee,#f2fffa,#fffafd)"
+];
+
+function changeColor() {
+  currentTheme = (currentTheme + 1) % themes.length;
+  document.body.style.background = themes[currentTheme];
+}
+
+
+// CHAT WALL
+
+let messages = JSON.parse(
+  localStorage.getItem("chatMessages") || "[]"
+);
+
+function renderMessages() {
+  const chatBox = document.getElementById("chatBox");
+  chatBox.replaceChildren();
+
+  messages.forEach(msg => {
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+
+    const name = document.createElement("span");
+    name.className = "chat-name";
+    name.textContent = msg.name + ": ";
+
+    const text = document.createElement("span");
+    text.textContent = msg.text;
+
+    bubble.append(name, text);
+    chatBox.appendChild(bubble);
+  });
+}
+
+function sendMessage() {
+  const name =
+    document.getElementById("chatName").value.trim() || "Anonymous";
+
+  const text =
+    document.getElementById("chatMessage").value.trim();
+
+  if (!text) {
+    return;
+  }
+
+  messages.push({ name, text });
+
+  try {
+    localStorage.setItem("chatMessages", JSON.stringify(messages));
+  } catch (error) {
+    messages.pop();
+    alert("Unable to save your message. Browser storage may be full.");
+    return;
+  }
+
+  document.getElementById("chatMessage").value = "";
+
+  renderMessages();
+}
+
+renderMessages();
+
+
+// FLOATING HEARTS
+
+function createSparkle(x, y, symbol) {
+  const sparkle = document.createElement("div");
+
+  sparkle.className = "sparkle";
+  sparkle.textContent = symbol;
+  sparkle.style.left = x + "px";
+  sparkle.style.top = y + "px";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 1000);
+}
+
+document.addEventListener("click", function(event) {
+  if (event.target.closest("button, a, input, textarea, select")) {
+    return;
+  }
+
+  createSparkle(event.clientX, event.clientY, "💗");
+});
+
+
+// BACK TO TOP
+
+window.addEventListener("scroll", function() {
+  const button = document.getElementById("backToTop");
+
+  button.style.display =
+    window.scrollY > 400 ? "block" : "none";
+});
+
+</script>
+
+</body>
+</html>
